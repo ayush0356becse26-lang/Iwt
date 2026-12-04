@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Animations</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #263238; color: #fff; margin: 0; padding: 20px; }
+    h2 { margin-top: 40px; }
+    .row { display: flex; flex-wrap: wrap; gap: 30px; align-items: center; }
+
+    /* ---------- Transform + Transition on images ---------- */
+    .img-zoom { width: 180px; height: 120px; border-radius: 8px; transition: transform .5s, filter .5s; }
+    .img-zoom:hover { transform: scale(1.3) rotate(5deg); filter: brightness(1.2); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      padding: 12px 26px; border: none; border-radius: 30px;
+      background: #00bcd4; color: #fff; font-size: 16px; cursor: pointer;
+      transition: background .3s, transform .3s, box-shadow .3s;
+    }
+    .btn:hover { background: #ff4081; transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,.4); }
+    .btn:active { transform: translateY(0) scale(.95); }
+
+    /* ---------- Cards (flip & lift) ---------- */
+    .card {
+      width: 180px; height: 120px; background: #fff; color: #333; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-weight: bold;
+      transition: transform .4s ease, box-shadow .4s ease;
+    }
+    .card:hover { transform: perspective(500px) rotateY(20deg) translateY(-8px); box-shadow: 0 12px 20px rgba(0,0,0,.5); }
+
+    /* ---------- Keyframe animations ---------- */
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-40px); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes pulse {
+      0%   { transform: scale(1);   background: #e91e63; }
+      50%  { transform: scale(1.3); background: #ffc107; }
+      100% { transform: scale(1);   background: #e91e63; }
+    }
+    @keyframes slideIn {
+      from { transform: translateX(-200px); opacity: 0; }
+      to   { transform: translateX(0);      opacity: 1; }
+    }
+
+    .ball   { width: 60px; height: 60px; border-radius: 50%; background: #8bc34a; animation: bounce 1s infinite ease-in-out; }
+    .loader { width: 60px; height: 60px; border: 6px solid #fff; border-top-color: #00bcd4; border-radius: 50%; animation: spin 1s linear infinite; }
+    .pulse  { width: 60px; height: 60px; border-radius: 50%; animation: pulse 1.5s infinite; }
+    .slide  { padding: 15px 25px; background: #ff9800; border-radius: 6px; animation: slideIn 1.2s ease-out forwards; }
+  </style>
+</head>
+<body>
+  <h1>CSS Transforms, Transitions &amp; Animations</h1>
+
+  <h2>Image hover (transform + transition)</h2>
+  <div class="row">
+    <img class="img-zoom" src="https://via.placeholder.com/180x120/009688/ffffff?text=Image+1" alt="Sample image 1">
+    <img class="img-zoom" src="https://via.placeholder.com/180x120/3f51b5/ffffff?text=Image+2" alt="Sample image 2">
+  </div>
+
+  <h2>Buttons</h2>
+  <div class="row">
+    <button class="btn">Hover Me</button>
+    <button class="btn">Click Me</button>
+  </div>
+
+  <h2>Cards</h2>
+  <div class="row">
+    <div class="card">Card One</div>
+    <div class="card">Card Two</div>
+  </div>
+
+  <h2>Keyframe animations</h2>
+  <div class="row">
+    <div class="ball"></div>
+    <div class="loader"></div>
+    <div class="pulse"></div>
+    <div class="slide">Sliding Banner</div>
+  </div>
+</body>
+</html>
